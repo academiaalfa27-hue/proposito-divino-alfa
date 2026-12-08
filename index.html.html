@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Propósito Divino | A.L.F.A.</title>
+    
+    <!-- Configuración PWA para instalar en pantalla de inicio (Android / iOS) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Propósito Divino">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#060d24">
+    <link rel="manifest" id="pwa-manifest">
+    <link rel="apple-touch-icon" id="apple-touch-icon">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --navy-deep: #060d24;
+            --navy-card: #0d193d;
+            --gold-primary: #d4af37;
+            --gold-light: #f9e29c;
+            --gold-dark: #997315;
+            --alfa-blue: #153668;
+            --alfa-green: #18864b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor estricto 9:16 en escritorio, pantalla completa en móvil */
+        .app-frame {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 932px;
+            background: radial-gradient(circle at 50% 15%, #112255 0%, #060d24 65%, #030714 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px -15px rgba(212, 175, 55, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.2);
+        }
+
+        @media (min-width: 450px) {
+            .app-frame {
+                height: 92vh;
+                aspect-ratio: 9 / 16;
+                border-radius: 32px;
+            }
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 45%, #d4af37 75%, #fff3c4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #e5c158 0%, #d4af37 50%, #b38728 100%);
+            color: #060d24;
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -5px rgba(212, 175, 55, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.97);
+        }
+
+        .glass-card {
+            background: rgba(13, 25, 61, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+        }
+
+        .celestial-glow {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulseGlow 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Marco Principal 9:16 -->
+    <main class="app-frame" id="app-container">
+        
+        <!-- Efectos de luz ambiental -->
+        <div class="celestial-glow -top-16 left-1/2 -translate-x-1/2"></div>
+        <div class="celestial-glow bottom-10 -right-20 opacity-50"></div>
+
+        <!-- =========================================================
+             PANTALLA 1: PANTALLAZO INICIAL (SPLASH / BIENVENIDA)
+             ========================================================= -->
+        <section id="screen-splash" class="screen active justify-between p-6 text-center relative z-10 overflow-y-auto no-scrollbar">
+            
+            <!-- Cabecera Institucional A.L.F.A. -->
+            <div class="flex flex-col items-center pt-2">
+                <div class="bg-white/95 p-2.5 rounded-2xl shadow-lg border-2 border-[#d4af37] mb-2.5 flex flex-col items-center w-36 transition-transform hover:scale-105 cursor-pointer" id="alfa-logo-trigger">
+                    <svg viewBox="0 0 220 175" class="w-24 h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M110 38 C85 25, 45 25, 22 35 L22 135 C48 125, 85 128, 110 142 Z" fill="#153668"/>
+                        <path d="M110 38 C135 25, 175 25, 198 35 L198 135 C172 125, 135 128, 110 142 Z" fill="#18864b"/>
+                        <path d="M110 42 C88 30, 52 30, 32 39 L32 128 C54 120, 88 122, 110 135 Z" fill="#ffffff" opacity="0.15"/>
+                        <circle cx="110" cy="82" r="46" fill="#ffffff"/>
+                        <path d="M88 45 C95 42, 108 42, 115 48 C110 55, 102 58, 96 64 C92 68, 98 74, 104 78 C100 84, 92 82, 86 76 C80 70, 80 52, 88 45 Z" fill="#18864b"/>
+                        <path d="M106 86 C116 86, 126 94, 124 106 C121 116, 112 124, 106 125 C103 116, 102 96, 106 86 Z" fill="#18864b"/>
+                        <path d="M126 50 C136 52, 146 62, 148 74 C140 72, 132 66, 126 50 Z" fill="#18864b"/>
+                        <circle cx="110" cy="82" r="46" fill="none" stroke="#153668" stroke-width="2.5"/>
+                        <path d="M35 82 C45 122, 115 122, 152 44 L138 40 L172 14 L182 55 L168 50 C128 136, 40 134, 35 82 Z" fill="url(#goldArrow)" stroke="#ffffff" stroke-width="1.5"/>
+                        <defs>
+                            <linearGradient id="goldArrow" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#b8860b"/>
+                                <stop offset="50%" stop-color="#f3d06b"/>
+                                <stop offset="100%" stop-color="#d4af37"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="font-extrabold text-[#18864b] text-sm tracking-widest leading-none mt-1">A.L.F.A.</span>
+                </div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-[#f9e29c] font-semibold max-w-[290px] leading-tight">
+                    Academia Latinoamericana de Formación Autónoma
+                </p>
+            </div>
+
+            <!-- Título Principal del Ebook -->
+            <div class="my-auto py-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f9e29c] text-xs font-medium mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#d4af37]"></i>
+                    <span>Compañero Interactivo Oficial</span>
+                </div>
+
+                <h1 class="font-cinzel text-4xl sm:text-5xl font-extrabold tracking-wider text-gold-gradient drop-shadow-md leading-none">
+                    PROPÓSITO
+                </h1>
+                <p class="font-script text-5xl sm:text-6xl text-white -mt-2 mb-3 drop-shadow-[0_2px_10px_rgba(212,175,55,0.5)]">
+                    Divino
+                </p>
+
+                <p class="text-xs text-slate-300 italic max-w-[280px] mx-auto leading-relaxed">
+                    "De Dios viniste. Con propósito fuiste diseñado. Para algo eterno estás aquí."
+                </p>
+
+                <!-- Banner Promocional 6 Meses Gratis -->
+                <div class="mt-4 glass-card rounded-2xl p-3.5 border border-[#d4af37]/50 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-[#d4af37] text-[#060d24] text-[10px] font-extrabold px-2.5 py-0.5 rounded-bl-lg uppercase tracking-wider">
+                        Regalo Exclusivo
+                    </div>
+                    <div class="flex items-center gap-3 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-[#d4af37]/20 border border-[#d4af37]/40 flex items-center justify-center shrink-0">
+                            <i data-lucide="gift" class="w-5 h-5 text-[#f9e29c]"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-white">Acceso VIP por 6 Meses Gratis</p>
+                            <p class="text-[11px] text-slate-300 leading-snug mt-0.5">
+                                Obsequio especial por adquirir el Ebook. Activa tus herramientas prácticas hoy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de Inicio -->
+            <div class="pb-3 space-y-2.5">
+                <button onclick="navigateTo('screen-register')" class="btn-gold w-full py-4 rounded-2xl font-bold text-base tracking-wide flex items-center justify-center gap-2 shadow-xl">
+                    <span>COMENZAR MI VIAJE</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+                <div class="flex items-center justify-center gap-4 text-[10px] text-slate-400">
+                    <button onclick="checkExistingUser()" class="text-[#f9e29c] underline font-semibold">Ya tengo pase activo</button>
+                    <span>•</span>
+                    <button onclick="openInstallModal()" class="text-slate-300 hover:text-white flex items-center gap-1">
+                        <i data-lucide="smartphone" class="w-3 h-3 text-[#d4af37]"></i> Instalar en celular
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PANTALLA 2: REGISTRO Y ACTIVACIÓN DE 6 MESES GRATIS
+             ========================================================= -->
+        <section id="screen-register" class="screen justify-between p-6 relative z-10 overflow-y-auto no-scrollbar">
+            <div>
+                <button onclick="navigateTo('screen-splash')" class="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white mb-4">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Volver
+                </button>
+
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#d4af37]">A.L.F.A. • Membresía Ebook</span>
+                </div>
+                <h2 class="font-cinzel text-2xl font-bold text-white leading-tight">
+                    Activa tu Pase de <span class="text-gold-gradient">6 Meses Gratis</span>
+                </h2>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    Registra tus datos para desbloquear tu bitácora espiritual y guardar tu progreso diario en tu dispositivo y en la nube.
+                </p>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <form id="register-form" class="space-y-4 my-auto py-4" onsubmit="handleRegistration(event)">
+                <div>
+                    <label class="block text-xs font-semibold text-[#f9e29c] mb-1.5" for="user-name">
+                        Tu Nombre Completo
+                    </label>
+                    <div class="relative">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="user-name" required placeholder="Ej. María Fernanda Gómez"
+                            class="w-full bg-[#0a132e] border border-[#d4af37]/30 focus:border-[#d4af37] rounded-xl py-3.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#f9e29c] mb-1.5" for="user-email">
+                        Correo Electrónico
+                    </label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="email" id="user-email" required placeholder="tu.correo@ejemplo.com"
+                            class="w-full bg-[#0a132e] border border-[#d4af37]/30 focus:border-[#d4af37] rounded-xl py-3.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Aviso Legal / Condiciones de los 6 Meses -->
+                <div class="bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 flex gap-2.5 items-start">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[#f9e29c] shrink-0 mt-0.5"></i>
+                    <p class="text-[11px] text-slate-200 leading-relaxed">
+                        <strong class="text-[#f9e29c]">Promoción Válida por 6 Meses:</strong> Tu registro otorga acceso 100% gratuito durante <strong>180 días</strong> como beneficio exclusivo incluido con la entrega del Ebook <em>Propósito Divino</em> de la Academia Latinoamericana de Formación Autónoma.
+                    </p>
+                </div>
+
+                <label class="flex items-start gap-2.5 cursor-pointer pt-1">
+                    <input type="checkbox" id="accept-terms" required class="mt-0.5 accent-[#d4af37] w-4 h-4 rounded">
+                    <span class="text-[11px] text-slate-300 leading-tight">
+                        Comprendo que mi licencia promocional es gratuita por 6 meses a partir de hoy y autorizo el guardado de mi progreso.
+                    </span>
+                </label>
+
+                <button type="submit" id="btn-submit-reg" class="btn-gold w-full py-4 rounded-2xl font-bold text-sm tracking-wide flex items-center justify-center gap-2 mt-2">
+                    <span>ACTIVAR MIS 6 MESES GRATIS</span>
+                    <i data-lucide="unlock" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <div class="text-center pb-2">
+                <p class="text-[10px] text-slate-400">
+                    Institución emisora: Academia Latinoamericana de Formación Autónoma (A.L.F.A.)
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PANTALLA 3: APLICACIÓN PRINCIPAL (DASHBOARD + HERRAMIENTAS)
+             ========================================================= -->
+        <section id="screen-app" class="screen relative z-10 overflow-hidden">
+            
+            <!-- Barra Superior del Usuario y Contador de 6 Meses -->
+            <header class="px-5 pt-4 pb-3 border-b border-[#d4af37]/20 bg-[#060d24]/80 backdrop-blur-md shrink-0">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f9e29c] to-[#b38728] text-[#060d24] font-bold flex items-center justify-center text-sm shadow">
+                            <span id="header-avatar">A</span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 leading-none">Bienvenido(a),</p>
+                            <h3 id="header-username" class="text-sm font-bold text-white truncate max-w-[155px]">Buscador de Propósito</h3>
+                        </div>
+                    </div>
+
+                    <!-- Insignia de Vigencia 6 Meses -->
+                    <div class="text-right">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Pase 6 Meses Activo
+                        </span>
+                        <p id="expiry-date-label" class="text-[10px] text-slate-400 mt-0.5">Válido hasta: --/--/----</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Contenido Dinámico según Pestaña -->
+            <div id="tab-content-area" class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-5 pb-24">
+                
+                <!-- PESTAÑA 1: HOY -->
+                <div id="view-hoy" class="tab-view space-y-4">
+                    <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#d4af37]">Versículo Ancla • Ebook</span>
+                            <button onclick="nextVerse()" class="text-[11px] text-[#f9e29c] flex items-center gap-1 hover:underline">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Otro
+                            </button>
+                        </div>
+                        <p id="daily-verse-text" class="text-sm font-medium text-white italic leading-relaxed">
+                            "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis."
+                        </p>
+                        <p id="daily-verse-ref" class="text-xs font-bold text-[#f9e29c] mt-2 text-right">— Jeremías 29:11 (Intro)</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-[#d4af37]/20 flex items-center justify-center text-[#f9e29c]">
+                                    <i data-lucide="flame" class="w-4 h-4"></i>
+                                </div>
+                                <h4 class="text-sm font-bold text-white">Actividad Práctica de Hoy</h4>
+                            </div>
+                            <span id="streak-badge" class="text-xs font-bold text-[#f9e29c] bg-[#d4af37]/15 px-2.5 py-0.5 rounded-full">
+                                Racha: 1 día
+                            </span>
+                        </div>
+
+                        <div class="bg-[#060d24]/70 rounded-xl p-3 border border-white/5">
+                            <p id="daily-challenge-chapter" class="text-[10px] text-[#d4af37] font-semibold uppercase">Capítulo 1 • Identidad</p>
+                            <h5 id="daily-challenge-title" class="text-sm font-bold text-white mt-0.5">Quítate el "Abrigo Ajeno"</h5>
+                            <p id="daily-challenge-desc" class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Identifica hoy una actividad o apariencia que sostienes solo para agradar a otros y entrega esa carga en oración.
+                            </p>
+                        </div>
+
+                        <button id="btn-complete-daily" onclick="completeDailyChallenge()" class="w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition bg-[#18864b] hover:bg-[#1ea15b] text-white shadow-lg">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>MARCAR ACTIVIDAD COMPLETADA</span>
+                        </button>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#f9e29c] mb-2 flex items-center gap-1.5">
+                            <i data-lucide="mic" class="w-3.5 h-3.5"></i> Declaración en Voz Alta (Pág. 8)
+                        </h4>
+                        <p class="text-xs text-slate-200 leading-relaxed bg-[#060d24]/60 p-3 rounded-xl border-l-2 border-[#d4af37]">
+                            "Acepto que no soy un accidente y que mi vida tiene un diseño intencional. Renuncio hoy mismo a vivir en piloto automático y decido descubrir el propósito divino por el cual estoy aquí."
+                        </p>
+                        <button onclick="declareFaith()" class="mt-3 w-full py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f9e29c] text-xs font-semibold hover:bg-[#d4af37]/10 transition">
+                            ✨ ¡Amén! Sellar mi Declaración Hoy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2: HERRAMIENTAS DEL EBOOK -->
+                <div id="view-herramientas" class="tab-view hidden space-y-4">
+                    <div>
+                        <h3 class="font-cinzel text-lg font-bold text-white">Caja de Herramientas</h3>
+                        <p class="text-xs text-slate-300">Aplica los 5 ejercicios transformadores del libro directamente aquí.</p>
+                    </div>
+
+                    <!-- Herramienta Cap 1 -->
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase bg-[#153668] text-blue-200 px-2 py-0.5 rounded">Capítulo 1</span>
+                            <span class="text-[10px] text-slate-400">Pág. 18</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">1. Inventario de Identidad</h4>
+                        <p class="text-xs text-slate-300">Reemplaza una etiqueta falsa del pasado por tu Verdad de Diseño (Salmo 139:14).</p>
+                        
+                        <div class="space-y-2">
+                            <input type="text" id="tool1-lie" placeholder="Etiqueta falsa (Ej: 'No soy capaz')" class="w-full bg-[#060d24] border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37]">
+                            <input type="text" id="tool1-truth" placeholder="Verdad de diseño (Ej: 'Fui diseñado con sabiduría')" class="w-full bg-[#060d24] border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37]">
+                            <button onclick="saveToolData('identidad')" class="w-full py-2 rounded-lg bg-[#d4af37]/20 border border-[#d4af37]/50 text-[#f9e29c] text-xs font-bold hover:bg-[#d4af37]/30">
+                                Tacharla y Guardar Verdad
+                            </button>
+                        </div>
+                        <div id="saved-identidad-list" class="space-y-1.5 pt-1"></div>
+                    </div>
+
+                    <!-- Herramienta Cap 2 -->
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase bg-purple-900/60 text-purple-200 px-2 py-0.5 rounded">Capítulo 2</span>
+                            <span class="text-[10px] text-slate-400">Pág. 30</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">2. Sintonía del Silbo Apacible</h4>
+                        <p class="text-xs text-slate-300">Apaga el ruido exterior por 5 minutos de quietud profunda para escuchar a Dios.</p>
+                        
+                        <div class="bg-[#060d24] rounded-xl p-4 text-center border border-[#d4af37]/20">
+                            <div id="timer-display" class="font-cinzel text-3xl font-bold text-[#f9e29c] tracking-widest">05:00</div>
+                            <p id="timer-status" class="text-[11px] text-slate-400 mt-1">Listo para silenciar el ruido</p>
+                            <div class="flex gap-2 justify-center mt-3">
+                                <button onclick="toggleSilenceTimer()" id="btn-timer-toggle" class="px-4 py-2 rounded-lg btn-gold text-xs font-bold">
+                                    Iniciar Quietud
+                                </button>
+                                <button onclick="resetSilenceTimer()" class="px-3 py-2 rounded-lg bg-white/10 text-xs text-white">
+                                    Reiniciar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Herramienta Cap 3 -->
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase bg-emerald-900/60 text-emerald-200 px-2 py-0.5 rounded">Capítulo 3</span>
+                            <span class="text-[10px] text-slate-400">Pág. 39</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">3. Mapa del Tesoro Interior</h4>
+                        <p class="text-xs text-slate-300">Une tus 3 brújulas para redactar tu borrador de propósito.</p>
+                        
+                        <div class="space-y-2">
+                            <input type="text" id="tool3-gifts" placeholder="Mis Dones/Talentos (Lo que hago bien)" class="w-full bg-[#060d24] border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37]">
+                            <input type="text" id="tool3-passion" placeholder="Mi Pasión (Lo que amo hacer)" class="w-full bg-[#060d24] border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37]">
+                            <input type="text" id="tool3-indignation" placeholder="Mi Indignación Sagrada (Problema que quiero sanar)" class="w-full bg-[#060d24] border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37]">
+                            <button onclick="saveToolData('tesoro')" class="w-full py-2 rounded-lg bg-[#d4af37]/20 border border-[#d4af37]/50 text-[#f9e29c] text-xs font-bold hover:bg-[#d4af37]/30">
+                                Generar Mi Zona de Propósito
+                            </button>
+                        </div>
+                        <div id="saved-tesoro-box" class="hidden bg-[#060d24]/90 p-3 rounded-xl border border-[#d4af37]/40 text-xs text-slate-200 leading-relaxed"></div>
+                    </div>
+
+                    <!-- Herramienta Cap 4 -->
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase bg-rose-900/60 text-rose-200 px-2 py-0.5 rounded">Capítulo 4</span>
+                            <span class="text-[10px] text-slate-400">Pág. 51</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">4. Script de la Valentía (Josué 1:9)</h4>
+                        <p class="text-xs text-slate-300">Desenmascara el gigante que te frena hoy y define tu micro-paso de 24h.</p>
+                        
+                        <div class="space-y-2">
+                            <select id="tool4-giant" class="w-full bg-[#060d24] border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37]">
+                                <option value="Miedo al Fracaso">Gigante: Miedo al Fracaso</option>
+                                <option value="Síndrome del Impostor (Duda)">Gigante: Síndrome del Impostor (Duda)</option>
+                                <option value="Postergación / Perfeccionismo">Gigante: Postergación / Perfeccionismo</option>
+                            </select>
+                            <input type="text" id="tool4-step" placeholder="Mi Micro-Paso de hoy (menos de 30 min)" class="w-full bg-[#060d24] border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37]">
+                            <button onclick="saveToolData('valentia')" class="w-full py-2 rounded-lg bg-[#d4af37]/20 border border-[#d4af37]/50 text-[#f9e29c] text-xs font-bold hover:bg-[#d4af37]/30">
+                                Activar Escudo de Valentía
+                            </button>
+                        </div>
+                        <div id="saved-valentia-box" class="hidden bg-[#060d24]/90 p-3 rounded-xl border border-rose-400/30 text-xs text-slate-200"></div>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3: AGENDA -->
+                <div id="view-agenda" class="tab-view hidden space-y-4">
+                    <div>
+                        <h3 class="font-cinzel text-lg font-bold text-white">Matriz de Obediencia</h3>
+                        <p class="text-xs text-slate-300">Capítulo 5 (Pág. 61): Aterriza tu diseño divino en tus 3 Rocas de la Semana.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center">
+                                <i data-lucide="wind" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">Bloque de Oxígeno Diario</h4>
+                                <p class="text-[11px] text-slate-300">30 min de oración y lectura sin celular</p>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="oxygen-check" onchange="saveRocks()" class="w-5 h-5 accent-[#d4af37] rounded cursor-pointer">
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#f9e29c]">Las 3 Rocas de Mi Semana</h4>
+                        <p class="text-[11px] text-slate-300">Objetivos innegociables alineados a tu Zona de Propósito antes del viernes:</p>
+                        
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-2 bg-[#060d24] p-2.5 rounded-xl border border-white/10">
+                                <input type="checkbox" id="rock1-done" onchange="saveRocks()" class="w-4 h-4 accent-[#18864b]">
+                                <input type="text" id="rock1-text" onblur="saveRocks()" placeholder="Roca 1: Ej. Escribir borrador de proyecto..." class="bg-transparent text-xs text-white w-full outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-[#060d24] p-2.5 rounded-xl border border-white/10">
+                                <input type="checkbox" id="rock2-done" onchange="saveRocks()" class="w-4 h-4 accent-[#18864b]">
+                                <input type="text" id="rock2-text" onblur="saveRocks()" placeholder="Roca 2: Ej. Conversación de restauración..." class="bg-transparent text-xs text-white w-full outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-[#060d24] p-2.5 rounded-xl border border-white/10">
+                                <input type="checkbox" id="rock3-done" onchange="saveRocks()" class="w-4 h-4 accent-[#18864b]">
+                                <input type="text" id="rock3-text" onblur="saveRocks()" placeholder="Roca 3: Ej. 4 horas de estudio técnico..." class="bg-transparent text-xs text-white w-full outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 space-y-2 border border-[#d4af37]/40">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#d4af37]">Oración de Consagración (Pág. 65)</h4>
+                        <p class="text-[11px] text-slate-200 italic leading-relaxed">
+                            "Señor, no quiero llegar al final de mis días con la mochila llena de potencial desperdiciado. Enséñame a administrar mi tiempo, a santificar mi rutina diaria y a no menospreciar los pequeños comienzos. En tu nombre acepto mi propósito. Amén."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 4: MI PASE -->
+                <div id="view-perfil" class="tab-view hidden space-y-4">
+                    <div class="glass-card rounded-2xl p-5 text-center space-y-3 border border-[#d4af37]/50">
+                        <div class="inline-block bg-white px-3 py-1.5 rounded-xl shadow">
+                            <span class="font-extrabold text-[#18864b] text-xs tracking-widest">A.L.F.A.</span>
+                            <span class="text-[10px] text-[#153668] font-bold block leading-none">Academia Latinoamericana de Formación Autónoma</span>
+                        </div>
+                        
+                        <h3 class="font-cinzel text-lg font-bold text-gold-gradient">Certificado de Acceso Promocional</h3>
+                        
+                        <div class="bg-[#060d24]/80 rounded-xl p-3 text-left space-y-1.5 text-xs border border-white/10">
+                            <p><span class="text-slate-400">Titular:</span> <strong id="profile-name" class="text-white">---</strong></p>
+                            <p><span class="text-slate-400">Correo:</span> <strong id="profile-email" class="text-white">---</strong></p>
+                            <p><span class="text-slate-400">Fecha de Activación:</span> <strong id="profile-start" class="text-white">---</strong></p>
+                            <p><span class="text-slate-400">Vigencia Gratuita (6 Meses):</span> <strong id="profile-end" class="text-emerald-400">---</strong></p>
+                        </div>
+
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Este acceso es un obsequio incluido con tu Ebook <strong>Propósito Divino</strong>. Disfruta de todas las herramientas sin costo durante tus primeros 6 meses.
+                        </p>
+                    </div>
+
+                    <!-- Botón para instalar la App en el Celular -->
+                    <button onclick="openInstallModal()" class="btn-gold w-full py-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        <span>INSTALAR APP EN LA PANTALLA DE MI CELULAR</span>
+                    </button>
+
+                    <!-- Botón para descargar resumen personal del usuario -->
+                    <button onclick="downloadUserJournal()" class="w-full py-3.5 rounded-xl bg-[#153668] hover:bg-[#1d488a] border border-blue-400/30 text-white font-bold text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>DESCARGAR MI BITÁCORA DE PROPÓSITO (.TXT)</span>
+                    </button>
+
+                    <!-- Acceso discreto para el Administrador -->
+                    <div class="pt-4 text-center">
+                        <button onclick="openAdminModal()" class="text-[11px] text-slate-500 hover:text-[#f9e29c] underline">
+                            Panel Administrativo A.L.F.A. (Exportar Registros)
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Barra de Navegación Inferior -->
+            <nav class="absolute bottom-0 inset-x-0 bg-[#060d24]/95 backdrop-blur-lg border-t border-[#d4af37]/25 px-3 py-2 flex justify-around items-center z-20">
+                <button onclick="switchTab('hoy')" class="nav-btn active flex flex-col items-center gap-1 p-1.5 text-[#f9e29c]" data-tab="hoy">
+                    <i data-lucide="sun" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Hoy</span>
+                </button>
+                <button onclick="switchTab('herramientas')" class="nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400 hover:text-white" data-tab="herramientas">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Herramientas</span>
+                </button>
+                <button onclick="switchTab('agenda')" class="nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400 hover:text-white" data-tab="agenda">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Mi Plan</span>
+                </button>
+                <button onclick="switchTab('perfil')" class="nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400 hover:text-white" data-tab="perfil">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Mi Pase</span>
+                </button>
+            </nav>
+        </section>
+
+        <!-- =========================================================
+             MODAL DE NOTIFICACIONES
+             ========================================================= -->
+        <div id="custom-toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-[360px] w-[90%] bg-[#0d193d] border border-[#d4af37] text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <i data-lucide="sparkles" class="w-5 h-5 text-[#f9e29c] shrink-0"></i>
+            <p id="toast-message" class="text-xs font-medium leading-snug"></p>
+        </div>
+
+        <!-- =========================================================
+             MODAL GUÍA DE INSTALACIÓN EN CELULAR (ANDROID / IPHONE)
+             ========================================================= -->
+        <div id="install-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-[#0d193d] border border-[#d4af37] rounded-2xl max-w-sm w-full p-5 space-y-4 text-white shadow-2xl">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="smartphone" class="w-5 h-5 text-[#f9e29c]"></i>
+                        <h3 class="font-cinzel text-sm font-bold text-[#f9e29c]">Instalar en tu Celular</h3>
+                    </div>
+                    <button onclick="closeInstallModal()" class="text-slate-400 hover:text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Guarda <strong>Propósito Divino</strong> en la pantalla principal de tu teléfono para abrirla como una aplicación sin barras de navegador:
+                </p>
+
+                <div class="space-y-3 text-xs">
+                    <div class="bg-[#060d24] p-3 rounded-xl border border-white/10 space-y-1">
+                        <p class="font-bold text-emerald-400 flex items-center gap-1.5">
+                            <span>🤖 En Android (Chrome):</span>
+                        </p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed">
+                            1. Toca los <strong>3 puntos (⋮)</strong> arriba a la derecha.<br>
+                            2. Selecciona <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#060d24] p-3 rounded-xl border border-white/10 space-y-1">
+                        <p class="font-bold text-sky-300 flex items-center gap-1.5">
+                            <span>🍎 En iPhone (Safari):</span>
+                        </p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed">
+                            1. Toca el botón <strong>Compartir (cuadro con flecha ↑)</strong> abajo.<br>
+                            2. Baja y elige <strong>"Agregar a inicio"</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <button onclick="closeInstallModal()" class="btn-gold w-full py-2.5 rounded-xl font-bold text-xs">
+                    ¡Entendido!
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             MODAL ADMINISTRATIVO PARA ARCHIVAR / EXPORTAR LEADS (CSV)
+             ========================================================= -->
+        <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-[#0d193d] border border-[#d4af37] rounded-2xl max-w-md w-full p-5 space-y-4 text-white shadow-2xl">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div>
+                        <h3 class="font-cinzel text-base font-bold text-[#f9e29c]">Base de Datos de Registros</h3>
+                        <p class="text-[11px] text-slate-300">Academia Latinoamericana de Formación Autónoma</p>
+                    </div>
+                    <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div id="admin-auth-box" class="space-y-3">
+                    <p class="text-xs text-slate-300">Ingresa la clave institucional para visualizar y descargar los correos registrados (Clave: <code class="text-[#f9e29c]">ALFA2026</code>):</p>
+                    <input type="password" id="admin-pass" placeholder="Clave de administrador" class="w-full bg-[#060d24] border border-white/20 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-[#d4af37]">
+                    <button onclick="verifyAdmin()" class="btn-gold w-full py-2.5 rounded-xl font-bold text-xs">
+                        Desbloquear Registros
+                    </button>
+                </div>
+
+                <div id="admin-data-box" class="hidden space-y-3">
+                    <div class="flex items-center justify-between text-xs bg-[#060d24] p-2.5 rounded-xl">
+                        <span>Total Usuarios Registrados:</span>
+                        <strong id="admin-total-count" class="text-[#f9e29c] text-sm">0</strong>
+                    </div>
+
+                    <div id="admin-users-list" class="max-h-48 overflow-y-auto space-y-2 text-xs pr-1"></div>
+
+                    <button onclick="exportLeadsToCSV()" class="w-full py-3 rounded-xl bg-[#18864b] hover:bg-[#1fa35c] text-white font-bold text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                        <span>DESCARGAR EXCEL / CSV DE CLIENTES</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Configuración dinámica del ícono de la App para pantallas de inicio móviles -->
+    <script>
+        (function setupPWA() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#060d24"/><circle cx="256" cy="256" r="190" fill="none" stroke="#d4af37" stroke-width="18"/><text x="256" y="290" font-family="serif" font-size="180" font-weight="bold" fill="#f9e29c" text-anchor="middle">PD</text></svg>`;
+            const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+            document.getElementById('apple-touch-icon').href = iconUrl;
+
+            const manifest = {
+                name: "Propósito Divino - A.L.F.A.",
+                short_name: "Propósito Divino",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#060d24",
+                theme_color: "#060d24",
+                icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
+        })();
+    </script>
+
+    <!-- Lógica de Aplicación y Almacenamiento Persistente -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'proposito-divino-alfa';
+
+        async function initCloudServices() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) listenToPublicLeads();
+                    });
+                }
+            } catch (err) {
+                console.warn("Modo almacenamiento local activo:", err);
+            }
+        }
+
+        let cloudLeads = [];
+        function listenToPublicLeads() {
+            if (!db || !currentUser) return;
+            const leadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'registros_ebook');
+            onSnapshot(leadsRef, (snapshot) => {
+                cloudLeads = [];
+                snapshot.forEach((docSnap) => {
+                    cloudLeads.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                if (!document.getElementById('admin-data-box').classList.contains('hidden')) {
+                    renderAdminList();
+                }
+            });
+        }
+
+        window.saveLeadToCloud = async function(leadObj) {
+            let localLeads = JSON.parse(localStorage.getItem('alfa_leads_backup') || '[]');
+            localLeads.push(leadObj);
+            localStorage.setItem('alfa_leads_backup', JSON.stringify(localLeads));
+
+            if (db && currentUser) {
+                try {
+                    const leadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'registros_ebook');
+                    await addDoc(leadsRef, leadObj);
+                } catch (e) {
+                    console.error("Error guardando en Firestore:", e);
+                }
+            }
+        };
+
+        window.getAllLeads = function() {
+            const backup = JSON.parse(localStorage.getItem('alfa_leads_backup') || '[]');
+            const map = new Map();
+            [...backup, ...cloudLeads].forEach(item => {
+                map.set(item.email.toLowerCase(), item);
+            });
+            return Array.from(map.values());
+        };
+
+        initCloudServices();
+    </script>
+
+    <script>
+        lucide.createIcons();
+
+        const EBOOK_VERSES = [
+            { text: '"Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis."', ref: '— Jeremías 29:11 (Introducción)' },
+            { text: '"Te alabaré; porque formidables, maravillosas son tus obras; estoy maravillado, y mi alma lo sabe muy bien."', ref: '— Salmo 139:14 (Capítulo 1: Identidad)' },
+            { text: '"No os conforméis a este siglo, sino transformaos por medio de la renovación de vuestro entendimiento, para que comprobéis cuál sea la buena voluntad de Dios."', ref: '— Romanos 12:2 (Capítulo 2: Silenciar el Ruido)' },
+            { text: '"Cada uno según el don que ha recibido, minístrelo a los otros, como buenos administradores de la multiforme gracia de Dios."', ref: '— 1 Pedro 4:10 (Capítulo 3: Dones y Talentos)' },
+            { text: '"Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas."', ref: '— Josué 1:9 (Capítulo 4: Vencer los Gigantes)' },
+            { text: '"Encomienda a Jehová tus obras, y tus pensamientos serán afirmados."', ref: '— Proverbios 16:3 (Capítulo 5: Plan de Obediencia)' }
+        ];
+
+        const DAILY_CHALLENGES = [
+            { chapter: 'Capítulo 1 • El Mapa de tu Identidad', title: 'Quítate el "Abrigo Ajeno"', desc: 'Identifica hoy una expectativa externa que cargas para agradar a otros y suéltala. Recuerda: antes de hacer, debes ser.' },
+            { chapter: 'Capítulo 2 • Silenciar el Ruido', title: 'Desconexión de 60 Minutos', desc: 'Apaga notificaciones y redes sociales durante 1 hora hoy. Escucha el silbo apacible de Dios en medio de la quietud.' },
+            { chapter: 'Capítulo 3 • Caja de Herramientas', title: 'Auditoría de Tu Mochila', desc: 'Pon hoy uno de tus talentos naturales al servicio gratuito de alguien cercano. La pasión con servicio se vuelve propósito.' },
+            { chapter: 'Capítulo 4 • Vencer los Gigantes', title: 'El Micro-Paso de Valentía', desc: 'Ejecuta en menos de 20 minutos esa acción que has estado postergando por miedo o perfeccionismo.' },
+            { chapter: 'Capítulo 5 • Plan de Obediencia', title: 'Santifica Tu Rutina', desc: 'Realiza hoy tu tarea más cotidiana con excelencia, entendiéndola como un ladrillo en la construcción de tu legado eterno.' }
+        ];
+
+        let userState = {
+            name: '',
+            email: '',
+            startDate: '',
+            endDate: '',
+            streak: 1,
+            completedToday: false,
+            identidadList: [],
+            tesoro: null,
+            valentia: null,
+            rocks: { oxygen: false, r1: '', d1: false, r2: '', d2: false, r3: '', d3: false }
+        };
+
+        let currentVerseIdx = 0;
+
+        // Cargar progreso guardado en el celular del usuario automáticamente
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('proposito_active_user');
+            if (saved) {
+                userState = JSON.parse(saved);
+                restoreSavedUI();
+            }
+        });
+
+        function persistUserState() {
+            localStorage.setItem('proposito_active_user', JSON.stringify(userState));
+        }
+
+        function restoreSavedUI() {
+            if (userState.identidadList && userState.identidadList.length) {
+                document.getElementById('saved-identidad-list').innerHTML = userState.identidadList.map(item => `
+                    <div class="bg-[#060d24]/80 p-2.5 rounded-lg border border-emerald-500/30 text-xs">
+                        <p class="line-through text-rose-400/80 text-[11px]">${item.lie}</p>
+                        <p class="text-emerald-300 font-semibold mt-0.5">✓ ${item.truth}</p>
+                    </div>
+                `).join('');
+            }
+            if (userState.tesoro) {
+                const box = document.getElementById('saved-tesoro-box');
+                box.classList.remove('hidden');
+                box.innerHTML = `<p class="text-[10px] font-bold uppercase text-[#f9e29c] mb-1">Tu Borrador de Propósito:</p>"Uso mi talento en <strong>${userState.tesoro.g}</strong> y mi pasión por <strong>${userState.tesoro.p}</strong> para transformar y sanar <strong>${userState.tesoro.i}</strong>."`;
+            }
+            if (userState.valentia) {
+                const box = document.getElementById('saved-valentia-box');
+                box.classList.remove('hidden');
+                box.innerHTML = `<p class="font-bold text-rose-300">Gigante confrontado: ${userState.valentia.giant}</p><p class="mt-1"><strong>Mi Micro-Paso de Hoy:</strong> ${userState.valentia.step}</p>`;
+            }
+            if (userState.rocks) {
+                document.getElementById('oxygen-check').checked = !!userState.rocks.oxygen;
+                document.getElementById('rock1-text').value = userState.rocks.r1 || '';
+                document.getElementById('rock1-done').checked = !!userState.rocks.d1;
+                document.getElementById('rock2-text').value = userState.rocks.r2 || '';
+                document.getElementById('rock2-done').checked = !!userState.rocks.d2;
+                document.getElementById('rock3-text').value = userState.rocks.r3 || '';
+                document.getElementById('rock3-done').checked = !!userState.rocks.d3;
+            }
+        }
+
+        function navigateTo(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            lucide.createIcons();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3800);
+        }
+
+        function calculateSixMonthsPromo() {
+            const now = new Date();
+            const expiry = new Date(now);
+            expiry.setMonth(expiry.getMonth() + 6);
+            const format = (d) => d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            return { formattedStart: format(now), formattedEnd: format(expiry) };
+        }
+
+        async function handleRegistration(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('user-name').value.trim();
+            const emailInput = document.getElementById('user-email').value.trim();
+            if (!nameInput || !emailInput) return;
+
+            const btn = document.getElementById('btn-submit-reg');
+            btn.disabled = true;
+            btn.innerHTML = '<span>ACTIVANDO PASE VIP...</span>';
+
+            const dates = calculateSixMonthsPromo();
+            userState.name = nameInput;
+            userState.email = emailInput;
+            userState.startDate = dates.formattedStart;
+            userState.endDate = dates.formattedEnd;
+
+            const leadRecord = {
+                nombre: nameInput,
+                email: emailInput,
+                fechaRegistro: dates.formattedStart,
+                fechaVencimiento6Meses: dates.formattedEnd,
+                timestamp: Date.now(),
+                institucion: 'Academia Latinoamericana de Formación Autónoma (A.L.F.A.)',
+                promocion: '6 Meses Gratis - Ebook Propósito Divino'
+            };
+
+            if (window.saveLeadToCloud) await window.saveLeadToCloud(leadRecord);
+
+            persistUserState();
+            populateDashboard();
+            navigateTo('screen-app');
+            showToast(`¡Bienvenido(a) ${nameInput.split(' ')[0]}! Tu acceso de 6 meses gratis está activo.`);
+            
+            btn.disabled = false;
+            btn.innerHTML = '<span>ACTIVAR MIS 6 MESES GRATIS</span>';
+        }
+
+        function checkExistingUser() {
+            const saved = localStorage.getItem('proposito_active_user');
+            if (saved && JSON.parse(saved).name) {
+                userState = JSON.parse(saved);
+                restoreSavedUI();
+                populateDashboard();
+                navigateTo('screen-app');
+            } else {
+                navigateTo('screen-register');
+                showToast('Registra tu nombre y correo para activar tus 6 meses de regalo.');
+            }
+        }
+
+        function populateDashboard() {
+            document.getElementById('header-username').textContent = userState.name;
+            document.getElementById('header-avatar').textContent = userState.name.charAt(0).toUpperCase();
+            document.getElementById('expiry-date-label').textContent = `Válido hasta: ${userState.endDate}`;
+
+            document.getElementById('profile-name').textContent = userState.name;
+            document.getElementById('profile-email').textContent = userState.email;
+            document.getElementById('profile-start').textContent = userState.startDate;
+            document.getElementById('profile-end').textContent = `${userState.endDate} (180 días gratis)`;
+
+            const dayIdx = new Date().getDate() % DAILY_CHALLENGES.length;
+            const challenge = DAILY_CHALLENGES[dayIdx];
+            document.getElementById('daily-challenge-chapter').textContent = challenge.chapter;
+            document.getElementById('daily-challenge-title').textContent = challenge.title;
+            document.getElementById('daily-challenge-desc').textContent = challenge.desc;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.remove('text-slate-400');
+                    btn.classList.add('text-[#f9e29c]');
+                } else {
+                    btn.classList.add('text-slate-400');
+                    btn.classList.remove('text-[#f9e29c]');
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function nextVerse() {
+            currentVerseIdx = (currentVerseIdx + 1) % EBOOK_VERSES.length;
+            document.getElementById('daily-verse-text').textContent = EBOOK_VERSES[currentVerseIdx].text;
+            document.getElementById('daily-verse-ref').textContent = EBOOK_VERSES[currentVerseIdx].ref;
+        }
+
+        function completeDailyChallenge() {
+            if (userState.completedToday) {
+                showToast('¡Ya completaste tu actividad de hoy! Sigue firme en tu propósito.');
+                return;
+            }
+            userState.completedToday = true;
+            userState.streak += 1;
+            persistUserState();
+            document.getElementById('streak-badge').textContent = `Racha: ${userState.streak} días`;
+            const btn = document.getElementById('btn-complete-daily');
+            btn.classList.remove('bg-[#18864b]');
+            btn.classList.add('bg-[#d4af37]', 'text-[#060d24]');
+            btn.innerHTML = '<i data-lucide="award" class="w-4 h-4"></i> <span>¡ACTIVIDAD COMPLETADA HOY!</span>';
+            lucide.createIcons();
+            showToast('¡Excelente obediencia! Has dado un paso firme hacia tu propósito.');
+        }
+
+        function declareFaith() {
+            showToast('¡Declaración sellada! "Mi alma sabe muy bien que soy una obra maravillosa."');
+        }
+
+        function saveToolData(type) {
+            if (type === 'identidad') {
+                const lie = document.getElementById('tool1-lie').value.trim();
+                const truth = document.getElementById('tool1-truth').value.trim();
+                if (!lie || !truth) {
+                    showToast('Escribe la etiqueta falsa y tu nueva verdad de diseño.');
+                    return;
+                }
+                userState.identidadList.push({ lie, truth });
+                persistUserState();
+                document.getElementById('tool1-lie').value = '';
+                document.getElementById('tool1-truth').value = '';
+                restoreSavedUI();
+                showToast('Etiqueta reemplazada por tu Verdad de Diseño.');
+            } 
+            else if (type === 'tesoro') {
+                const g = document.getElementById('tool3-gifts').value.trim();
+                const p = document.getElementById('tool3-passion').value.trim();
+                const i = document.getElementById('tool3-indignation').value.trim();
+                if (!g || !p || !i) {
+                    showToast('Completa los 3 campos para descubrir tu convergencia.');
+                    return;
+                }
+                userState.tesoro = { g, p, i };
+                persistUserState();
+                restoreSavedUI();
+                showToast('¡Zona de Propósito generada con éxito!');
+            }
+            else if (type === 'valentia') {
+                const giant = document.getElementById('tool4-giant').value;
+                const step = document.getElementById('tool4-step').value.trim();
+                if (!step) {
+                    showToast('Define tu micro-paso concreto para las próximas 24 horas.');
+                    return;
+                }
+                userState.valentia = { giant, step };
+                persistUserState();
+                restoreSavedUI();
+                showToast('¡Escudo de valentía activado!');
+            }
+        }
+
+        let timerSeconds = 300;
+        let timerInterval = null;
+
+        function toggleSilenceTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            const status = document.getElementById('timer-status');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.textContent = 'Continuar';
+                status.textContent = 'Pausado';
+            } else {
+                status.textContent = 'Apaga el ruido... escucha el silbo apacible';
+                btn.textContent = 'Pausar';
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                    const s = String(timerSeconds % 60).padStart(2, '0');
+                    document.getElementById('timer-display').textContent = `${m}:${s}`;
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        status.textContent = '¡Tiempo de quietud completado!';
+                        btn.textContent = 'Iniciar Quietud';
+                        showToast('Has completado tu tiempo de silencio espiritual.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetSilenceTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSeconds = 300;
+            document.getElementById('timer-display').textContent = '05:00';
+            document.getElementById('timer-status').textContent = 'Listo para silenciar el ruido';
+            document.getElementById('btn-timer-toggle').textContent = 'Iniciar Quietud';
+        }
+
+        function saveRocks() {
+            userState.rocks = {
+                oxygen: document.getElementById('oxygen-check').checked,
+                r1: document.getElementById('rock1-text').value,
+                d1: document.getElementById('rock1-done').checked,
+                r2: document.getElementById('rock2-text').value,
+                d2: document.getElementById('rock2-done').checked,
+                r3: document.getElementById('rock3-text').value,
+                d3: document.getElementById('rock3-done').checked
+            };
+            persistUserState();
+        }
+
+        function downloadUserJournal() {
+            const content = `====================================================
+BITÁCORA PERSONAL: PROPÓSITO DIVINO
+Academia Latinoamericana de Formación Autónoma (A.L.F.A.)
+====================================================
+Titular: ${userState.name}
+Correo: ${userState.email}
+Pase Promocional (6 Meses Gratis): ${userState.startDate} al ${userState.endDate}
+
+1. INVENTARIO DE IDENTIDAD (Cap. 1):
+${userState.identidadList.length ? userState.identidadList.map(i => `- Antes: "${i.lie}" -> Verdad: "${i.truth}"`).join('\n') : '- Pendiente por completar en la app.'}
+
+2. MAPA DEL TESORO INTERIOR (Cap. 3):
+${userState.tesoro ? `- Dones: ${userState.tesoro.g}\n- Pasión: ${userState.tesoro.p}\n- Indignación Sagrada: ${userState.tesoro.i}` : '- Pendiente por completar en la app.'}
+
+3. SCRIPT DE LA VALENTÍA (Cap. 4):
+${userState.valentia ? `- Gigante: ${userState.valentia.giant}\n- Micro-paso: ${userState.valentia.step}` : '- Pendiente por completar en la app.'}
+
+4. LAS 3 ROCAS DE LA SEMANA (Cap. 5):
+- Roca 1: ${userState.rocks.r1 || 'Sin definir'} [${userState.rocks.d1 ? 'COMPLETADA' : 'PENDIENTE'}]
+- Roca 2: ${userState.rocks.r2 || 'Sin definir'} [${userState.rocks.d2 ? 'COMPLETADA' : 'PENDIENTE'}]
+- Roca 3: ${userState.rocks.r3 || 'Sin definir'} [${userState.rocks.d3 ? 'COMPLETADA' : 'PENDIENTE'}]
+====================================================`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Proposito_Divino_${userState.name.replace(/\s+/g, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('¡Bitácora descargada en tu dispositivo!');
+        }
+
+        // Modales
+        function openInstallModal() {
+            document.getElementById('install-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeInstallModal() {
+            document.getElementById('install-modal').classList.add('hidden');
+        }
+
+        let logoTapCount = 0;
+        document.getElementById('alfa-logo-trigger').addEventListener('click', () => {
+            logoTapCount++;
+            if (logoTapCount >= 3) {
+                logoTapCount = 0;
+                openAdminModal();
+            }
+        });
+
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function verifyAdmin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === 'ALFA2026') {
+                document.getElementById('admin-auth-box').classList.add('hidden');
+                document.getElementById('admin-data-box').classList.remove('hidden');
+                renderAdminList();
+            } else {
+                showToast('Clave incorrecta. Usa ALFA2026');
+            }
+        }
+
+        function renderAdminList() {
+            const leads = window.getAllLeads ? window.getAllLeads() : [];
+            document.getElementById('admin-total-count').textContent = leads.length;
+            const listContainer = document.getElementById('admin-users-list');
+            
+            if (leads.length === 0) {
+                listContainer.innerHTML = '<p class="text-slate-400 text-center py-4">Aún no hay usuarios registrados en este dispositivo.</p>';
+                return;
+            }
+
+            listContainer.innerHTML = leads.map((l, idx) => `
+                <div class="bg-[#060d24] p-2.5 rounded-lg border border-white/10 flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-white">${idx + 1}. ${l.nombre}</p>
+                        <p class="text-[11px] text-[#f9e29c]">${l.email}</p>
+                    </div>
+                    <div class="text-right text-[10px] text-slate-400">
+                        <p>Reg: ${l.fechaRegistro}</p>
+                        <p class="text-emerald-400">Fin: ${l.fechaVencimiento6Meses}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportLeadsToCSV() {
+            const leads = window.getAllLeads ? window.getAllLeads() : [];
+            if (leads.length === 0) {
+                showToast('No hay registros para exportar todavía.');
+                return;
+            }
+
+            let csv = 'Nombre,Correo Electronico,Fecha Registro,Vencimiento 6 Meses Gratis,Institucion\n';
+            leads.forEach(l => {
+                csv += `"${l.nombre}","${l.email}","${l.fechaRegistro}","${l.fechaVencimiento6Meses}","Academia Latinoamericana de Formacion Autonoma"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Registros_Proposito_Divino_ALFA_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('¡Archivo Excel/CSV descargado con éxito!');
+        }
+    </script>
+</body>
+</html>
